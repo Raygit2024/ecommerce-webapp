@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ProductCard } from "@/components/product-card";
+import { ProductGrid } from "@/components/product-grid";
 import { ProductRail, RAIL_SIZES, RailItem } from "@/components/product-rail";
 import { formatPrice, productHref } from "@/lib/catalog";
 import { boutique, campaign, collections, diptych, giftEdit, hero } from "@/lib/content";
@@ -71,14 +72,10 @@ export default async function Home() {
           <h2 className="mt-3 text-3xl display md:text-5xl">New In</h2>
         </header>
 
-        <div className="grid grid-cols-2 gap-px border-y border-line bg-line md:grid-cols-3 xl:grid-cols-4">
-          {newArrivals.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
+        <ProductGrid products={newArrivals} />
 
         <div className="gutter mt-12 flex justify-center">
-          <Link href="#new-in" className="btn btn-secondary w-full sm:w-auto">View All New In</Link>
+          <Link href="/new-arrivals" className="btn btn-secondary w-full sm:w-auto">View All New In</Link>
         </div>
       </section>
 

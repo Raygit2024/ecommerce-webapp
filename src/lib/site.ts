@@ -7,7 +7,7 @@ export const SITE_NAME = "Maison";
 export type NavItem = { label: string; href: string };
 
 export const primaryNav: NavItem[] = [
-  { label: "New In", href: "/#new-in" },
+  { label: "New In", href: "/new-arrivals" },
   { label: "Women", href: "/#collections" },
   { label: "Men", href: "/#collections" },
   { label: "Bags", href: "/#collections" },
