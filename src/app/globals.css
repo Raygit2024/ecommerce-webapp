@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — restrained, monochrome luxury storefront.
+ * Imagery carries the colour; the UI stays black, white and warm neutrals.
+ */
+@theme {
+  --color-ink: #161616;
+  --color-paper: #ffffff;
+  --color-muted: #6b6b6b;
+  --color-line: #e4e2df;
+  --color-surface: #f5f4f2; /* product image backdrop */
+  --color-surface-deep: #ebe8e3;
+  /* Status only (stock dots, form feedback) — never decorative. */
+  --color-success: #3f6e4a;
+  --color-warning: #a0611a;
+  --color-danger: #a33a2c;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Page side gutter: 16px phone, 24px tablet, 40px desktop. */
+@utility gutter {
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Vertical rhythm between homepage sections: 64 / 96 / 128px. */
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 80rem) {
+    padding-block: 8rem;
+  }
+}
+
+/* Horizontal scrollers: keep swipe/scroll, hide the bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Small uppercase tracked label used for eyebrows, nav and buttons. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Large editorial heading: light weight, tight tracking. */
+@utility display {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /* Square-cornered, uppercase buttons. Full width on phones by default. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 2rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition:
+      background-color 200ms var(--ease-luxe),
+      color 200ms var(--ease-luxe),
+      border-color 200ms var(--ease-luxe);
+  }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: #3a3a3a;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Over dark imagery. */
+  .btn-inverse {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-inverse:hover {
+    background: transparent;
+    color: var(--color-paper);
+    border-color: var(--color-paper);
+  }
+
+  /* Text link with an underline that thins out on hover. */
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 200ms var(--ease-luxe);
+  }
+  .link-underline:hover {
+    text-decoration-color: transparent;
+  }
+}
